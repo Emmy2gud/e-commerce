@@ -28,7 +28,7 @@ const ComplaintDetail = () => {
 
 
   const complaintData = {
-    id: "#45542",
+    id: "45542",
     title: "Order Not Delivered",
     description: "I placed an order 5 days ago and it still hasn't arrived. The tracking shows it was delivered but I never received it. This is very frustrating as I needed the items for an important event. I've tried contacting customer service multiple times but haven't received any helpful response.",
     status: "Pending",

@@ -250,7 +250,7 @@ export const OrderTable = () => (
                      
                         View Details
                       </DropdownMenuItem>
-                      <DropdownMenuItem className="hover:bg-gray-100">Edit Order</DropdownMenuItem>
+                    
                       <DropdownMenuItem className="text-red-600 hover:bg-gray-100">
                         Cancel Order
                       </DropdownMenuItem>

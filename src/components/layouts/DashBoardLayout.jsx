@@ -158,7 +158,7 @@ const sellerNav = [
 class DashBoardLayout extends React.Component {
   render() {
     const role = 'admin';
-    const currentNav = role === 'seller' ? adminNav : sellerNav;
+    const currentNav = role === 'admin' ? adminNav : sellerNav;
     return (
       <SidebarProvider>
         <AppSidebar adminNav={adminNav} sellerNav={sellerNav} />

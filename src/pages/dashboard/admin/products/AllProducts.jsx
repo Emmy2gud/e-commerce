@@ -1,107 +1,101 @@
 import { DollarSign, Store, ShoppingCart, Users, CirclePlus } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Upload } from "lucide-react";
-import { Checkbox } from "@/components/ui/checkbox";
-import { StatusDropdown } from "../../../../components/dashboard/ui/StatusDropdown";
 import { StatCard } from "../../../../components/dashboard/products/StatCard";
 import { ProductTable } from "../../../../components/dashboard/products/ProductTable";
 import { AdminProductTable } from "../../../../components/dashboard/products/AdminProductTable";
+import { useNavigate } from "react-router-dom";
 
-
-const orderColumns = [
-  { key: "checkbox", type: "checkbox" }, 
-  { key: "id", label: "Order ID" },
-  { key: "product", label: "Product" },
-  { key: "price", label: "Price" },
-  { key: "customer", label: "Customer" },
-  { key: "email", label: "Email" },
-  { key: "date", label: "Date" },
-  { key: "type", label: "Type" },
-  { key: "status", label: "Status" }, 
-  { key: "actions", type: "actions" }, 
+const productActions = [
+  { label: "View Product", key: "view" },
+  { label: "Edit Product", key: "edit" },
+  { label: "Delete Product", key: "delete", danger: true },
 ];
 
+const productColumns = [
+  { key: "checkbox", type: "checkbox" }, 
+  { key: "id", label: "Product ID" },
+  { key: "product", label: "Product" },
+  { key: "price", label: "Price" },
+  { key: "category", label: "Category" },
+  { key: "stock", label: "Stock" },
+  { key: "status", label: "Status" },
+  { key: "date", label: "Date Added" },
+  { key: "actions", type: "actions", actions:productActions }, 
+];
 
-const orders = [
+const products = [
   {
-    id: "#45542",
+    id: "PRD-001",
     product: "Laptop Stand",
-    image:
-      "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=50&h=50&fit=crop&crop=center",
-    price: "$320",
-    customer: "Olivia Garcia",
-    email: "olivia@example.com",
+    image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=50&h=50&fit=crop&crop=center",
+    price: "$320.00",
+    category: "Electronics",
+    stock: "25",
+    status: "Active",
     date: "Sep 15, 2023",
-    type: "Sale",
-    status: "Shipped",
   },
   {
-    id: "#54345",
+    id: "PRD-002",
     product: "Portable Charger",
-    image:
-      "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=50&h=50&fit=crop&crop=center",
-    price: "$80",
-    customer: "Elijah Jones",
-    email: "elijah@example.com",
+    image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=50&h=50&fit=crop&crop=center",
+    price: "$80.00",
+    category: "Electronics",
+    stock: "42",
+    status: "Active",
     date: "Oct 09, 2023",
-    type: "Sale",
-    status: "Delivered",
   },
   {
-    id: "#64257",
+    id: "PRD-003",
     product: "USB Hub",
-    image:
-      "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=50&h=50&fit=crop&crop=center",
-    price: "$60",
-    customer: "Ava Miller",
-    email: "ava@example.com",
+    image: "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=50&h=50&fit=crop&crop=center",
+    price: "$60.00",
+    category: "Electronics",
+    stock: "18",
+    status: "Low Stock",
     date: "Nov 21, 2023",
-    type: "Return",
-    status: "Pending",
   },
   {
-    id: "#14672",
-    product: "Earbuds",
-    image:
-      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=50&h=50&fit=crop&crop=center",
-    price: "$45",
-    customer: "Isabella Harris",
-    email: "isabella@example.com",
+    id: "PRD-004",
+    product: "Wireless Earbuds",
+    image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=50&h=50&fit=crop&crop=center",
+    price: "$120.00",
+    category: "Electronics",
+    stock: "0",
+    status: "Out of Stock",
     date: "May 05, 2024",
-    type: "Return",
-    status: "Pending",
   },
   {
-    id: "#10232",
-    product: "Tablet",
-    image:
-      "https://images.unsplash.com/photo-1561154464-82e9adf32764?w=50&h=50&fit=crop&crop=center",
-    price: "$340",
-    customer: "Mia Jackson",
-    email: "mia@example.com",
+    id: "PRD-005",
+    product: "Smart Watch",
+    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=50&h=50&fit=crop&crop=center",
+    price: "$299.00",
+    category: "Electronics",
+    stock: "15",
+    status: "Active",
     date: "Mar 10, 2024",
-    type: "Sale",
-    status: "Delivered",
   },
   {
-    id: "#12342",
-    product: "Wireless Headphones",
-    image:
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=50&h=50&fit=crop&crop=center",
-    price: "$200",
-    customer: "Liam Johnson",
-    email: "liam@example.com",
+    id: "PRD-006",
+    product: "Mechanical Keyboard",
+    image: "https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=50&h=50&fit=crop&crop=center",
+    price: "$149.00",
+    category: "Electronics",
+    stock: "8",
+    status: "Low Stock",
     date: "Jun 23, 2023",
-    type: "Sale",
-    status: "Pending",
   },
 ];
 
 export const AllProducts = () => {
+  const navigate = useNavigate();
+
+  const handleAction = (action, row) => {
+    if (action.key === "view") navigate(`/dashboard/admin/products/${row.id}`);
+    if (action.key === "edit") navigate(`/dashboard/admin/products/${row.id}/edit`);
+    if (action.key === "delete") console.log("Deleting product:", row);
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 p-3 sm:p-5">
       <header className="">
@@ -154,7 +148,7 @@ export const AllProducts = () => {
 
 
         <div className="grid gap-4 md:gap-6 grid-cols-1 mt-3 sm:mt-5">
-    <AdminProductTable columns={orderColumns} data={orders} />
+    <AdminProductTable columns={productColumns} data={products}  onAction={handleAction}/>
         </div>
       </main>
     </div>

@@ -10,8 +10,11 @@ import { StatusDropdown } from "../../../../components/dashboard/ui/StatusDropdo
 import { StatCard } from "../../../../components/dashboard/products/StatCard";
 import { ProductTable } from "../../../../components/dashboard/products/ProductTable";
 
+const payoutActions = [
+  { label: "Delete Payout", key: "delete", danger: true },
+];
 
-const orderColumns = [
+const payoutColumns = [
   { key: "checkbox", type: "checkbox" }, 
   { key: "id", label: "Payout ID" },
   { key: "orders", label: "Total Orders" },
@@ -20,8 +23,9 @@ const orderColumns = [
   { key: "net_paid", label: "Net Paid" },
   { key: "date", label: "Date" },
   { key: "status", label: "Status" }, 
-  { key: "actions", type: "actions" }, 
+  { key: "actions", type: "actions",actions:payoutActions  }, 
 ];
+
 
 
 const payouts = [
@@ -132,7 +136,7 @@ export const Payouts = () => {
     </div>
 
         <div className="grid gap-4 md:gap-6 grid-cols-1 mt-3 sm:mt-5">
-    <ProductTable columns={orderColumns} data={payouts} />
+    <ProductTable columns={payoutColumns} data={payouts} />
         </div>
       </main>
     </div>

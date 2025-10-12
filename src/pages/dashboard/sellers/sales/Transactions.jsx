@@ -10,8 +10,12 @@ import { StatusDropdown } from "../../../../components/dashboard/ui/StatusDropdo
 import { StatCard } from "../../../../components/dashboard/products/StatCard";
 import { ProductTable } from "../../../../components/dashboard/products/ProductTable";
 
+const transactionActions = [
+  { label: "View Order", key: "view" },
+  { label: "Cancel Order", key: "cancel", danger: true },
+];
 
-const orderColumns = [
+const transactionColumns = [
   { key: "checkbox", type: "checkbox" }, 
   { key: "id", label: "Transaction ID" },
   { key: "product", label: "Product" },
@@ -19,7 +23,7 @@ const orderColumns = [
   { key: "customer", label: "Customer" },
   { key: "date", label: "Date" },
   { key: "status", label: "Status" },
-  { key: "actions", type: "actions" }, 
+  { key: "actions", type: "actions",actions:transactionActions}, 
 ];
 
 
@@ -152,7 +156,7 @@ export const Transactions = () => {
     </div>
 
         <div className="grid gap-4 md:gap-6 grid-cols-1 mt-3 sm:mt-5">
-    <ProductTable columns={orderColumns} data={transactions} />
+    <ProductTable columns={transactionColumns} data={transactions} />
         </div>
       </main>
     </div>

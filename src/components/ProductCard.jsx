@@ -68,8 +68,8 @@ const ProductCard = ({ product, className = "" }) => {
             </p>
           )}
           
-          <div className="mt-auto pt-2">
-            <div className="flex items-center justify-between">
+          <div className="mt-auto pt-2 ">
+            <div className=" items-center justify-between">
               <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-2">
                 <span className="text-base sm:text-lg font-bold text-gray-900">
                   ${product.price}
@@ -83,7 +83,7 @@ const ProductCard = ({ product, className = "" }) => {
               
               <Button
                 size="sm"
-                className="bg-purple-600 text-white font-bold shadow-lg shadow-purple-300 hover:bg-purple-500 transition-colors px-3 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm flex-shrink-0"
+                className="bg-purple-600 w-full text-white font-bold shadow-lg shadow-purple-300 hover:bg-purple-500 transition-colors px-3 sm:px-4 py-1 sm:py-2 text-xs sm:text-sm flex-shrink-0"
                 onClick={() => {
                   // Handle add to cart
                   console.log('Add to cart:', product.id);

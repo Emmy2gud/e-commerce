@@ -625,7 +625,7 @@ const CustomerInteractionHub = () => {
                 return (
                   <div
                     key={action.id}
-                    className="p-3 sm:p-4 border rounded-lg hover:bg-gray-50 transition-colors cursor-pointer group overflow-hidden"
+                    className="p-3 sm:p-4 shadow-sm bg-white rounded-lg hover:bg-gray-50 transition-colors cursor-pointer group overflow-hidden"
                   >
                     <div className="flex items-start space-x-2 sm:space-x-3">
                       <div
@@ -644,7 +644,7 @@ const CustomerInteractionHub = () => {
                         <Button
                           variant="outline"
                           size="sm"
-                          className="w-full text-xs sm:text-sm"
+                          className="w-full text-xs sm:text-sm border-0 bg-violet-600 text-white hover:opacity-50"
                         >
                           Get Started
                         </Button>

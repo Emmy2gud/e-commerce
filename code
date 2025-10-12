@@ -1,0 +1,399 @@
+import React from "react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Pagination, PaginationContent, PaginationItem, PaginationNext, PaginationPrevious, PaginationLink, PaginationEllipsis } from "@/components/ui/pagination";
+import { ArrowUpDown, MoreHorizontal } from "lucide-react";
+import { StatusCombobox } from "../ui/StatusCombobox";
+import { CategoryCombobox } from "../ui/CategoryCombobox";
+
+export const AdminProductTable = ({
+  columns,
+  data,
+  title,
+  description,
+  onAction,
+}) => {
+  return (
+    <div className="w-full max-w-7xl mx-auto p-3 md:p-6 space-y-4 md:space-y-6 border-0 shadow-lg bg-white rounded-lg">
+      {/* Search & Filters */}
+      <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-4">
+        <div className="flex-1 min-w-0 sm:max-w-xs">
+          <Input
+            type="text"
+            placeholder={`Search ${title.toLowerCase()}...`}
+            className="border-1 border-gray-300 w-full"
+          />
+        </div>
+        <div className="flex gap-2">
+          <StatusCombobox />
+          <CategoryCombobox />
+        </div>
+      </div>
+
+      <Card className="border-1 border-gray-300">
+        <CardHeader className="p-4 md:p-6">
+          <CardTitle className="text-lg md:text-xl">{title}</CardTitle>
+          <CardDescription className="text-sm">{description}</CardDescription>
+        </CardHeader>
+
+        <CardContent className="p-0">
+          <div className="overflow-x-auto">
+            <Table className="min-w-full">
+              <TableHeader>
+                <TableRow className="border-b-2 border-gray-300">
+                  {columns.map((col) => (
+                    <TableHead key={col.key}>
+                      {col.type === "checkbox" ? (
+                        <Checkbox className="border-1 border-violet-600" />
+                      ) : col.type === "actions" ? (
+                        "Actions"
+                      ) : col.sortable ? (
+                        <Button variant="ghost" size="sm" className="h-auto p-0 font-semibold flex items-center">
+                          {col.label}
+                          <ArrowUpDown className="ml-1 h-3 w-3" />
+                        </Button>
+                      ) : (
+                        col.label
+                      )}
+                    </TableHead>
+                  ))}
+                </TableRow>
+              </TableHeader>
+
+              <TableBody>
+                {data.map((row) => (
+                  <TableRow key={row.id} className="border-b-1 border-gray-300">
+                    {columns.map((col) => {
+                      const value = row[col.key];
+
+                      if (col.type === "checkbox") {
+                        return (
+                          <TableCell key={col.key}>
+                            <Checkbox />
+                          </TableCell>
+                        );
+                      }
+
+                      if (col.type === "actions") {
+                        return (
+                          <TableCell key={col.key}>
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost" size="sm">
+                                  <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end" className="border-1 border-gray-300 bg-white">
+                                {col.actions?.map((action) => (
+                                  <DropdownMenuItem
+                                    key={action.key}
+                                    className={action.danger ? "text-red-600 hover:bg-red-300" : ""}
+                                    onClick={() => onAction?.(action, row)}
+                                  >
+                                    {action.label}
+                                  </DropdownMenuItem>
+                                ))}
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </TableCell>
+                        );
+                      }
+
+                      if (col.key === "status") {
+                        return (
+                          <TableCell key={col.key}>
+                            <Badge
+                              className={
+                                value === "Active"
+                                  ? "bg-green-100 text-green-700"
+                                  : value === "Pending"
+                                  ? "bg-yellow-100 text-yellow-700"
+                                  : "bg-red-100 text-red-700"
+                              }
+                            >
+                              {value}
+                            </Badge>
+                          </TableCell>
+                        );
+                      }
+
+                      return <TableCell key={col.key}>{value}</TableCell>;
+                    })}
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+
+          {/* Pagination */}
+          <div className="p-4">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem><PaginationPrevious href="#" /></PaginationItem>
+                <PaginationItem><PaginationLink href="#">1</PaginationLink></PaginationItem>
+                <PaginationItem><PaginationEllipsis /></PaginationItem>
+                <PaginationItem><PaginationNext href="#" /></PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+};
+```
+
+---
+
+## 🧑‍💼 User Table (Link-based Edit)
+
+```jsx
+"use client";
+import React from "react";
+import { useRouter } from "next/navigation";
+import { AdminProductTable } from "./AdminProductTable";
+
+const userColumns = [
+  { key: "checkbox", type: "checkbox" },
+  { key: "id", label: "User ID" },
+  { key: "name", label: "Name" },
+  { key: "email", label: "Email" },
+  { key: "status", label: "Status" },
+  {
+    key: "actions",
+    type: "actions",
+    actions: [
+      { label: "View Profile", key: "view", type: "link" },
+      { label: "Edit User", key: "edit", type: "link" },
+      { label: "Delete", key: "delete", danger: true },
+    ],
+  },
+];
+
+export const UserTablePage = () => {
+  const router = useRouter();
+
+  const handleAction = (action, row) => {
+    if (action.key === "view") router.push(`/admin/users/${row.id}`);
+    if (action.key === "edit") router.push(`/admin/users/${row.id}/edit`);
+    if (action.key === "delete") console.log("Deleting user:", row);
+  };
+
+  const mockUsers = [
+    { id: 1, name: "John Doe", email: "john@example.com", status: "Active" },
+    { id: 2, name: "Jane Smith", email: "jane@example.com", status: "Suspended" },
+  ];
+
+  return (
+    <AdminProductTable
+      columns={userColumns}
+      data={mockUsers}
+      title="Users"
+      description="Manage all registered users"
+      onAction={handleAction}
+    />
+  );
+};
+```
+
+---
+
+## 🏪 Store Table (Modal-based Update)
+
+```jsx
+"use client";
+import React, { useState } from "react";
+import { AdminProductTable } from "./AdminProductTable";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+
+const storeColumns = [
+  { key: "checkbox", type: "checkbox" },
+  { key: "id", label: "Store ID" },
+  { key: "name", label: "Store Name" },
+  { key: "owner", label: "Owner" },
+  { key: "status", label: "Status" },
+  {
+    key: "actions",
+    type: "actions",
+    actions: [
+      { label: "Update Store", key: "update", type: "modal" },
+      { label: "Delete Store", key: "delete", danger: true },
+    ],
+  },
+];
+
+export const StoreTablePage = () => {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(null);
+
+  const handleAction = (action, row) => {
+    if (action.key === "update") {
+      setSelected(row);
+      setOpen(true);
+    }
+    if (action.key === "delete") console.log("Delete store:", row);
+  };
+
+  const mockStores = [
+    { id: 1, name: "Crispin Electronics", owner: "John Doe", status: "Active" },
+    { id: 2, name: "TechVille", owner: "Mary Ann", status: "Pending" },
+  ];
+
+  return (
+    <>
+      <AdminProductTable
+        columns={storeColumns}
+        data={mockStores}
+        title="Stores"
+        description="Manage seller stores"
+        onAction={handleAction}
+      />
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>Update Store</DialogTitle>
+          </DialogHeader>
+          {selected && (
+            <div className="space-y-3">
+              <Input defaultValue={selected.name} placeholder="Store Name" />
+              <Input defaultValue={selected.owner} placeholder="Owner" />
+            </div>
+          )}
+          <DialogFooter className="mt-4">
+            <Button onClick={() => setOpen(false)}>Save Changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+```
+
+---
+
+## 🏪 Store Requests Table (Mixed Actions: Modal + Delete)
+
+```jsx
+"use client";
+import React, { useState } from "react";
+import { AdminProductTable } from "./AdminProductTable";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogFooter,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+
+const requestColumns = [
+  { key: "checkbox", type: "checkbox" },
+  { key: "id", label: "Request ID" },
+  { key: "name", label: "Store Name" },
+  { key: "owner", label: "Owner" },
+  { key: "status", label: "Status" },
+  { key: "date", label: "Requested At" },
+  {
+    key: "actions",
+    type: "actions",
+    actions: [
+      { label: "View Request", key: "view", type: "modal" },
+      { label: "Approve Request", key: "update", type: "modal" },
+      { label: "Delete Request", key: "delete", danger: true },
+    ],
+  },
+];
+
+export const StoreRequestTablePage = () => {
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState(null);
+  const [selected, setSelected] = useState(null);
+
+  const handleAction = (action, row) => {
+    if (["view", "update"].includes(action.key)) {
+      setSelected(row);
+      setMode(action.key);
+      setOpen(true);
+    }
+    if (action.key === "delete") console.log("Delete request:", row);
+  };
+
+  const mockRequests = [
+    { id: 1, name: "Crispin Mart", owner: "Daniel Bright", status: "Pending", date: "2025-10-02" },
+    { id: 2, name: "ElectroHub", owner: "Sarah Jane", status: "Approved", date: "2025-09-28" },
+  ];
+
+  return (
+    <>
+      <AdminProductTable
+        columns={requestColumns}
+        data={mockRequests}
+        title="Store Requests"
+        description="Review and manage pending store requests"
+        onAction={handleAction}
+      />
+
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>
+              {mode === "view" ? "View Request" : "Approve Request"}
+            </DialogTitle>
+            <DialogDescription>
+              {mode === "view"
+                ? "Review this store request's details below."
+                : "Approve or update the store request."}
+            </DialogDescription>
+          </DialogHeader>
+
+          {selected && (
+            <div className="space-y-2">
+              <p><strong>Store:</strong> {selected.name}</p>
+              <p><strong>Owner:</strong> {selected.owner}</p>
+              <p><strong>Status:</strong> {selected.status}</p>
+            </div>
+          )}
+
+          {mode === "update" && (
+            <DialogFooter className="mt-3">
+              <Button onClick={() => setOpen(false)}>Approve</Button>
+            </DialogFooter>
+          )}
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};

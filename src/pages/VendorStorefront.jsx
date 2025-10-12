@@ -334,7 +334,7 @@ export default function VendorStorefront() {
       </div> */}
 
       {/* Vendor Info & Navigation */}
-      <div className="container mx-auto px-4 py-6">
+      <div className="container mx-auto px-4 py-6 ">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           {/* Sidebar - Vendor Info */}
           <div className="lg:col-span-1">
@@ -462,10 +462,10 @@ export default function VendorStorefront() {
 
                   <div className="flex items-center space-x-4">
                     <Select value={sortBy} onValueChange={setSortBy}>
-                      <SelectTrigger className="w-48">
+                      <SelectTrigger className="w-48 border-gray-300">
                         <SelectValue />
                       </SelectTrigger>
-                      <SelectContent>
+                      <SelectContent className='bg-white border-0'>
                         {sortOptions.map((option) => (
                           <SelectItem key={option} value={option}>
                             {option}
@@ -474,11 +474,12 @@ export default function VendorStorefront() {
                       </SelectContent>
                     </Select>
 
-                    <div className="flex border rounded-md">
+                    <div className="flex border-gray-300 rounded-md">
                       <Button
                         variant={viewMode === "grid" ? "default" : "ghost"}
                         size="sm"
                         onClick={() => setViewMode("grid")}
+                        className='text-violet-600'
                       >
                         <Grid className="h-4 w-4" />
                       </Button>
@@ -486,6 +487,7 @@ export default function VendorStorefront() {
                         variant={viewMode === "list" ? "default" : "ghost"}
                         size="sm"
                         onClick={() => setViewMode("list")}
+                        className='text-violet-600'
                       >
                         <List className="h-4 w-4" />
                       </Button>
@@ -495,12 +497,33 @@ export default function VendorStorefront() {
 
                 {/* Products Grid */}
                 <div
-                  className={`grid gap-6 ${viewMode === "grid" ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}
+                  className={`grid gap-1 ${viewMode === "grid" ? "grid-cols-2  md:grid-cols-2 lg:grid-cols-3" : "grid-cols-1"}`}
                 >
                   {filteredProducts.map((product) => (
                    <ProductCard key={product.id} product={product} viewMode="grid" />
                   ))}
                 </div>
+
+                    {/* Pagination */}
+            <div className="flex items-center justify-center mt-8 md:mt-12">
+              <div className="flex items-center space-x-2">
+                <Button variant="outline" size="sm" disabled>
+                  Previous
+                </Button>
+                <Button variant="outline" size="sm" className="bg-purple-600 text-white">
+                  1
+                </Button>
+                <Button variant="outline" size="sm" className="border-violet-600 text-gray-400">
+                  2
+                </Button>
+                <Button variant="outline" size="sm" className="border-violet-600 text-gray-400">
+                  3
+                </Button>
+                <Button variant="outline" size="sm" className="border-violet-600 text-gray-400">
+                  Next
+                </Button>
+              </div>
+            </div>
               </TabsContent>
 
               <TabsContent value="about" className="space-y-6">

@@ -26,6 +26,7 @@ import {
   LogIn,
   CircleGauge,
   User2,
+  Bell,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -316,8 +317,44 @@ const Navbar = () => {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [cartCount] = React.useState(3);
   const [isLoggedIn] = React.useState(true);
+  const [notifications] = React.useState([
+    {
+      id: 1,
+      title: "Order Confirmed",
+      message: "Your order #12345 has been confirmed",
+      time: "2 min ago",
+      unread: true,
+      type: "order"
+    },
+    {
+      id: 2,
+      title: "New Message",
+      message: "You have a new message from seller",
+      time: "15 min ago",
+      unread: true,
+      type: "message"
+    },
+    {
+      id: 3,
+      title: "Order Shipped",
+      message: "Your order #12344 has been shipped",
+      time: "1 hour ago",
+      unread: false,
+      type: "order"
+    },
+    {
+      id: 4,
+      title: "Promotion",
+      message: "Special discount on electronics this week",
+      time: "2 hours ago",
+      unread: false,
+      type: "promotion"
+    }
+  ]);
 
   const [dropdownOpen, setDropdownOpen] = React.useState(false);
+
+  const unreadCount = notifications.filter(n => n.unread).length;
 
   function toggleDropdown(categoryTitle) {
     setDropdownOpen((prev) => (prev === categoryTitle ? null : categoryTitle));
@@ -397,6 +434,23 @@ const Navbar = () => {
                   <Badge className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs bg-purple-600 text-white">
                     2
                   </Badge>
+                </Button>
+
+                {/* Notifications - Desktop */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative bg-purple-100 w-9 rounded-4xl shadow shadow-gray-400"
+                  asChild
+                >
+                  <Link to="/notifications">
+                    <Bell className="h-5 w-5" />
+                    {unreadCount > 0 && (
+                      <Badge className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs bg-red-500 text-white">
+                        {unreadCount}
+                      </Badge>
+                    )}
+                  </Link>
                 </Button>
 
                 <Button
@@ -515,6 +569,23 @@ const Navbar = () => {
                     </div>
                   </DialogContent>
                 </Dialog>
+
+                {/* Notifications - Mobile */}
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="relative"
+                  asChild
+                >
+                  <Link to="/notifications">
+                    <Bell className="h-5 w-5" />
+                    {unreadCount > 0 && (
+                      <Badge className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 text-xs bg-red-500 text-white">
+                        {unreadCount}
+                      </Badge>
+                    )}
+                  </Link>
+                </Button>
 
                 {/* Mobile Cart */}
                 <Button

@@ -10,7 +10,10 @@ import { StatusDropdown } from "../../../../components/dashboard/ui/StatusDropdo
 import { StatCard } from "../../../../components/dashboard/products/StatCard";
 import { ProductTable } from "../../../../components/dashboard/products/ProductTable";
 
-
+const reviewActions = [
+  { label: "View Reviews", key: "view" },
+  { label: "Delete Reviews", key: "delete", danger: true },
+];
 
 
 const reviewColumns = [
@@ -21,7 +24,7 @@ const reviewColumns = [
   { key: "rating", label: "Rating" },
   { key: "comment", label: "Comment",sortable: true, },
   { key: "date", label: "Date",sortable: true, },
-  { key: "actions", type: "actions" },
+  { key: "actions", type: "actions",actions:reviewActions},
 ];
 
 const reviews = [

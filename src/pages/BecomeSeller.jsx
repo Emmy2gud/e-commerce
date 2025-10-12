@@ -128,7 +128,7 @@ const BecomeSeller = () => {
         "Unlimited products",
         "Dashboard with analytics",
         "Order management",
-        "Store management + Theme",
+        "Store management ",
         "Marketplace priority listing",
         "Ads Module (Facebook + Instagram)",
         "Dedicated support"

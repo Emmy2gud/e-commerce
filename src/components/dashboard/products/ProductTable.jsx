@@ -39,6 +39,25 @@ import {
 import { StatusCombobox } from "../ui/StatusCombobox";
 import { CategoryCombobox } from "../ui/CategoryCombobox";
 
+const handleAction = (actionKey, row) => {
+  switch (actionKey) {
+    case "view":
+      console.log("View item:", row);
+      break;
+    case "edit":
+      console.log("Edit item:", row);
+      break;
+    case "delete":
+      console.log("Delete item:", row);
+      break;
+    case "cancel":
+      console.log("Cancel order:", row);
+      break;
+    default:
+      console.log("Unknown action:", actionKey);
+  }
+};
+
 export const ProductTable = ({ columns, data }) => (
   <div className="w-full max-w-7xl mx-auto p-3 md:p-6 space-y-4 md:space-y-6 border-0 shadow-lg bg-white rounded-lg">
     <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-4">
@@ -58,126 +77,136 @@ export const ProductTable = ({ columns, data }) => (
     <Card className="border-1 border-gray-300">
       <CardContent className="p-0">
         <div className="overflow-x-auto">
-        <Table className="min-w-full">
-          <TableHeader>
-            <TableRow className="border-b-2 border-gray-300">
-              {columns.map((column) => (
-                <TableHead key={column.key || column.label}>
-                  {column.type === "checkbox" ? (
-                    <Checkbox className="border-1 border-violet-600" />
-                  ) : column.type === "actions" ? (
-                    "Actions"
-                  ) : column.sortable ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      className="h-auto p-0 font-semibold flex items-center"
-                    >
-                      {column.label}
-                      <ArrowUpDown className="ml-1 h-3 w-3" />
-                    </Button>
-                  ) : (
-                    column.label
-                  )}
-                </TableHead>
-              ))}
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data.map((row) => (
-              <TableRow key={row.id} className="border-b-1 border-gray-300">
-                {columns.map((col) => {
-                  const value = row[col.key];
-
-                  if (col.type === "checkbox") {
-                    return (
-                      <TableCell key={col.key}>
-                        <Checkbox className="border-1 border-violet-600" />
-                      </TableCell>
-                    );
-                  }
-
-                  if (col.type === "actions") {
-                    return (
-                      <TableCell key={col.key} className="">
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="sm">
-                              <MoreHorizontal className="h-4 w-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            <DropdownMenuItem>View</DropdownMenuItem>
-                            <DropdownMenuItem>Edit</DropdownMenuItem>
-                            <DropdownMenuItem className="text-red-600">
-                              Delete
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      </TableCell>
-                    );
-                  }
-
-                  if (col.key === "status") {
-                    return (
-                      <TableCell key={col.key}>
-                        <Badge
-                          className={
-                            value === "Delivered"  || value === "Paid"
-                              ? "bg-green-100 text-green-700"
-                              : value === "Shipped" || value === "Pending"      ? "bg-blue-100 text-blue-700"
-                              : "bg-yellow-100 text-yellow-700"
-                          }
-                        >
-                          {value}
-                        </Badge>
-                      </TableCell>
-                    );
-                  } else if (col.key === "stock_alert") {
-                    return (
-                      <TableCell key={col.key}>
-                        <Badge
-                          className={
-                            value === "In Stock"
-                              ? "bg-green-100 text-green-700 "
-                              : value === "Low Stock"
-                              ? "bg-blue-100 text-blue-700"
-                              : value === "Critical"
-                              ? "bg-yellow-100 text-yellow-700 "
-                              : " bg-red-100 text-red-700"
-                          }
-                        >
-                          {value}
-                        </Badge>
-                      </TableCell>
-                    );
-                  }
-
-                  return <TableCell key={col.key}>{value}</TableCell>;
-                })}
+          <Table className="min-w-full">
+            <TableHeader>
+              <TableRow className="border-b-2 border-gray-300">
+                {columns.map((column) => (
+                  <TableHead key={column.key || column.label}>
+                    {column.type === "checkbox" ? (
+                      <Checkbox className="border-1 border-violet-600" />
+                    ) : column.type === "actions" ? (
+                      "Actions"
+                    ) : column.sortable ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="h-auto p-0 font-semibold flex items-center"
+                      >
+                        {column.label}
+                        <ArrowUpDown className="ml-1 h-3 w-3" />
+                      </Button>
+                    ) : (
+                      column.label
+                    )}
+                  </TableHead>
+                ))}
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {data.map((row) => (
+                <TableRow key={row.id} className="border-b-1 border-gray-300">
+                  {columns.map((col) => {
+                    const value = row[col.key];
+
+                    if (col.type === "checkbox") {
+                      return (
+                        <TableCell key={col.key}>
+                          <Checkbox className="border-1 border-violet-600" />
+                        </TableCell>
+                      );
+                    }
+
+                    if (col.type === "actions") {
+                      return (
+                        <TableCell key={col.key} className="">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="sm">
+                                <MoreHorizontal className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent
+                              align="end"
+                              className="border-0 bg-white"
+                            >
+                              {col.actions?.map((action) => (
+                                <DropdownMenuItem
+                                  key={action.key}
+                                  className={
+                                    action.danger ? "text-red-600 hover:bg-red-300" : ""
+                                  }
+                                  onClick={() => handleAction(action.key, row)}
+                                >
+                                  {action.label}
+                                </DropdownMenuItem>
+                              ))}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </TableCell>
+                      );
+                    }
+
+                    if (col.key === "status") {
+                      return (
+                        <TableCell key={col.key}>
+                          <Badge
+                            className={
+                              value === "Delivered" || value === "Paid"
+                                ? "bg-green-100 text-green-700"
+                                : value === "Shipped" || value === "Pending"
+                                ? "bg-blue-100 text-blue-700"
+                                : "bg-yellow-100 text-yellow-700"
+                            }
+                          >
+                            {value}
+                          </Badge>
+                        </TableCell>
+                      );
+                    } else if (col.key === "stock_alert") {
+                      return (
+                        <TableCell key={col.key}>
+                          <Badge
+                            className={
+                              value === "In Stock"
+                                ? "bg-green-100 text-green-700 "
+                                : value === "Low Stock"
+                                ? "bg-blue-100 text-blue-700"
+                                : value === "Critical"
+                                ? "bg-yellow-100 text-yellow-700 "
+                                : " bg-red-100 text-red-700"
+                            }
+                          >
+                            {value}
+                          </Badge>
+                        </TableCell>
+                      );
+                    }
+
+                    return <TableCell key={col.key}>{value}</TableCell>;
+                  })}
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </div>
 
         <div className="p-4">
-        <Pagination>
-          <PaginationContent>
-            <PaginationItem>
-              <PaginationPrevious href="#" />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationLink href="#">1</PaginationLink>
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href="#" />
-            </PaginationItem>
-          </PaginationContent>
-        </Pagination>
+          <Pagination>
+            <PaginationContent>
+              <PaginationItem>
+                <PaginationPrevious href="#" />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationLink href="#">1</PaginationLink>
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationEllipsis />
+              </PaginationItem>
+              <PaginationItem>
+                <PaginationNext href="#" />
+              </PaginationItem>
+            </PaginationContent>
+          </Pagination>
         </div>
       </CardContent>
     </Card>

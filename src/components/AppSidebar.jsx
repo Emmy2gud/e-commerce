@@ -27,7 +27,7 @@ export function AppSidebar({ adminNav, sellerNav }) {
   const [role] = React.useState("seller");
 
   const data = {
-    navMain: role === "admin" ? adminNav : sellerNav,
+    navMain: role === "seller" ? adminNav : sellerNav,
   };
 
   const [openDropdown, setOpenDropdown] = React.useState(null);
@@ -38,7 +38,10 @@ export function AppSidebar({ adminNav, sellerNav }) {
   }
 
   return (
-    <Sidebar collapsible="icon" className="bg-white shadow-lg border-r border-gray-100 flex flex-col group-data-[collapsible=icon]:min-w-[60px]">
+    <Sidebar
+      collapsible="icon"
+      className="bg-white shadow-lg border-r border-gray-100 flex flex-col group-data-[collapsible=icon]:min-w-[60px]"
+    >
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem className="p-3 sm:p-4 lg:p-6 group-data-[collapsible=icon]:p-2 border-b border-gray-100 bg-gradient-to-r from-purple-50 to-blue-50">
@@ -46,9 +49,14 @@ export function AppSidebar({ adminNav, sellerNav }) {
               <a href="#" className="block">
                 <div className="flex flex-col gap-0.5 leading-none">
                   <span className="font-medium">
-                    <Link to="/" className="flex items-center space-x-2 group-data-[collapsible=icon]:justify-center">
+                    <Link
+                      to="/"
+                      className="flex items-center space-x-2 group-data-[collapsible=icon]:justify-center"
+                    >
                       <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-2xl bg-gradient-to-br from-purple-600 via-purple-700 to-blue-600 flex items-center justify-center shadow-lg transform hover:scale-105 transition-all duration-300">
-                        <span className="text-white font-bold text-sm lg:text-lg">S</span>
+                        <span className="text-white font-bold text-sm lg:text-lg">
+                          S
+                        </span>
                       </div>
                       <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                         <span className="font-bold text-lg lg:text-xl bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
@@ -104,7 +112,9 @@ export function AppSidebar({ adminNav, sellerNav }) {
                         }`}
                       >
                         <span className="flex items-center">{item.icon}</span>
-                        <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
+                        <span className="group-data-[collapsible=icon]:hidden">
+                          {item.title}
+                        </span>
                       </Link>
 
                       <ChevronDown
@@ -152,7 +162,9 @@ export function AppSidebar({ adminNav, sellerNav }) {
                         }`}
                       >
                         <span className="flex items-center">{item.icon}</span>
-                        <span className="group-data-[collapsible=icon]:hidden">{item.title}</span>
+                        <span className="group-data-[collapsible=icon]:hidden">
+                          {item.title}
+                        </span>
                       </Link>
                     </SidebarMenuButton>
                   </div>
@@ -178,9 +190,16 @@ export function AppSidebar({ adminNav, sellerNav }) {
                           isActive={subItem.isActive}
                           className="p-3 lg:p-5"
                         >
-                          <Link className="font-medium text-sm group-data-[collapsible=icon]:justify-center" to={subItem.url}>
-                            <span className="group-data-[collapsible=icon]:hidden">{subItem.title}</span>
-                            <span className="group-data-[collapsible=icon]:block hidden text-xs">{subItem.title.substring(0, 2)}</span>
+                          <Link
+                            className="font-medium text-sm group-data-[collapsible=icon]:justify-center"
+                            to={subItem.url}
+                          >
+                            <span className="group-data-[collapsible=icon]:hidden">
+                              {subItem.title}
+                            </span>
+                            <span className="group-data-[collapsible=icon]:block hidden text-xs">
+                              {subItem.title.substring(0, 2)}
+                            </span>
                           </Link>
                         </SidebarMenuSubButton>
                       </SidebarMenuSubItem>
@@ -195,7 +214,9 @@ export function AppSidebar({ adminNav, sellerNav }) {
       <div className="p-2 lg:p-4 group-data-[collapsible=icon]:p-2 border-t border-gray-100 bg-gradient-to-r from-gray-50 to-gray-100">
         <div className="flex items-center space-x-2 lg:space-x-3 group-data-[collapsible=icon]:space-x-0 p-2 lg:p-3 group-data-[collapsible=icon]:p-2 rounded-2xl bg-white shadow-sm group-data-[collapsible=icon]:justify-center">
           <div className="h-8 w-8 lg:h-10 lg:w-10 rounded-full bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center">
-            <span className="text-white font-semibold text-xs lg:text-sm">JD</span>
+            <span className="text-white font-semibold text-xs lg:text-sm">
+              JD
+            </span>
           </div>
           <div className="flex-1 group-data-[collapsible=icon]:hidden">
             <p className="text-sm font-medium text-gray-900">John Doe</p>

@@ -1,10 +1,8 @@
-
-
+import React from 'react';
 
 const cn = (...classes) => {
   return classes.filter(Boolean).join(' ');
 };
-
 
 export const NotificationItem = ({
   n,
@@ -13,19 +11,20 @@ export const NotificationItem = ({
   onPin,
 }) => {
   const formatTime = (date) => {
-  const now = new Date();
-  const diffMs = now - date;
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
+    const now = new Date();
+    const diffMs = now - date;
+    const diffMins = Math.floor(diffMs / 60000);
+    const diffHours = Math.floor(diffMs / 3600000);
+    const diffDays = Math.floor(diffMs / 86400000);
 
-  if (diffMins < 1) return 'Just now';
-  if (diffMins < 60) return `${diffMins}m`;
-  if (diffHours < 24) return `${diffHours}h`;
-  if (diffDays === 1) return 'Yesterday';
-  if (diffDays < 7) return `${diffDays}d`;
-  return date.toLocaleDateString();
-};
+    if (diffMins < 1) return 'Just now';
+    if (diffMins < 60) return `${diffMins}m`;
+    if (diffHours < 24) return `${diffHours}h`;
+    if (diffDays === 1) return 'Yesterday';
+    if (diffDays < 7) return `${diffDays}d`;
+    return date.toLocaleDateString();
+  };
+  
   return (
     <div
       className={cn(
@@ -35,7 +34,6 @@ export const NotificationItem = ({
       )}
       onClick={onOpen}
     >
-  
       <div className={cn(
         "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full flex-shrink-0 mt-2 sm:mt-1",
         n.unread ? "bg-blue-500" : "bg-transparent"
@@ -58,7 +56,8 @@ export const NotificationItem = ({
             n.type === 'dispute' && "bg-rose-500",
             n.type === 'stock' && "bg-amber-500",
             n.type === 'review' && "bg-pink-500",
-            n.type === 'promotion' && "bg-cyan-500"
+            n.type === 'promotion' && "bg-cyan-500",
+            n.type === 'alert' && "bg-yellow-500"
           )}>
             {n.type === 'order' && '🛒'}
             {n.type === 'message' && '💬'}
@@ -67,11 +66,11 @@ export const NotificationItem = ({
             {n.type === 'stock' && '📦'}
             {n.type === 'review' && '⭐'}
             {n.type === 'promotion' && '✨'}
+            {n.type === 'alert' && '🔔'}
           </div>
         )}
       </div>
 
-    
       <div className="flex-1 min-w-0">
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2">
           <h4 className={cn(
@@ -100,14 +99,24 @@ export const NotificationItem = ({
             {n.source}
           </span>
           {n.tags?.map((tag) => (
-            <span key={tag} className="text-xs px-1.5 sm:px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap">
+            <span key={tag} className={cn(
+              "text-xs px-1.5 sm:px-2 py-0.5 rounded-full whitespace-nowrap",
+              tag === "Action Required" && "bg-red-100 text-red-700 font-medium",
+              tag === "Escrow" && "bg-yellow-100 text-yellow-700",
+              tag === "New" && "bg-blue-100 text-blue-700",
+              tag === "Urgent" && "bg-red-100 text-red-700",
+              tag === "Offer" && "bg-purple-100 text-purple-700",
+              tag === "Feedback" && "bg-pink-100 text-pink-700",
+              tag === "Refund" && "bg-green-100 text-green-700",
+              tag === "Security" && "bg-orange-100 text-orange-700",
+              !["Action Required", "Escrow", "New", "Urgent", "Offer", "Feedback", "Refund", "Security"].includes(tag) && "bg-blue-100 text-blue-700"
+            )}>
               {tag}
             </span>
           ))}
         </div>
       </div>
 
-   
       <div className="hidden sm:flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" onClick={(e) => e.stopPropagation()}>
         <button
           onClick={onToggleRead}
