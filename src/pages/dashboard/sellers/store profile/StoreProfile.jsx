@@ -266,13 +266,13 @@ const StoreProfile = () => {
 
   return (
     <div className="p-4 sm:p-6 lg:p-10 mx-auto space-y-4 sm:space-y-6 lg:space-y-8 bg-gray-50 min-h-screen">
-  
+
       <div className="text-center space-y-2 px-2">
         <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900">Set Up Your Store</h1>
         <p className="text-sm sm:text-base text-gray-600">Complete your store profile to start selling</p>
       </div>
 
- 
+
       <div className="space-y-4">
         <div className="flex justify-between text-sm text-gray-600">
           <span>Step {currentStep} of {totalSteps}</span>
@@ -288,22 +288,20 @@ const StoreProfile = () => {
             const Icon = step.icon;
             const isActive = currentStep === step.id;
             const isCompleted = currentStep > step.id;
-            
+
             return (
               <div key={step.id} className="flex flex-col items-center space-y-1 sm:space-y-2 flex-1 min-w-0 px-0.5 sm:px-1">
-                <div className={`w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center border-2 transition-colors ${
-                  isCompleted 
+                <div className={`w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 rounded-full flex items-center justify-center border-2 transition-colors ${isCompleted
                     ? 'bg-green-500 border-green-500 text-white'
-                    : isActive 
+                    : isActive
                       ? 'bg-purple-500 border-purple-500 text-white'
                       : 'bg-gray-100 border-gray-300 text-gray-400'
-                }`}>
+                  }`}>
                   {isCompleted ? <CheckCircle className="h-3 w-3 sm:h-4 sm:w-4 lg:h-6 lg:w-6" /> : <Icon className="h-3 w-3 sm:h-4 sm:w-4 lg:h-6 lg:w-6" />}
                 </div>
                 <div className="text-center w-full">
-                  <p className={`text-xs sm:text-sm font-medium leading-tight px-1 ${
-                    isActive ? 'text-purple-600' : isCompleted ? 'text-green-600' : 'text-gray-500'
-                  }`}>
+                  <p className={`text-xs sm:text-sm font-medium leading-tight px-1 ${isActive ? 'text-purple-600' : isCompleted ? 'text-green-600' : 'text-gray-500'
+                    }`}>
                     <span className="block sm:hidden">
                       {step.title.split(' ').map((word, i) => (
                         <span key={i} className="block">{word}</span>
@@ -314,9 +312,8 @@ const StoreProfile = () => {
                   <p className="text-xs text-gray-400 hidden lg:block">{step.description}</p>
                 </div>
                 {index < steps.length - 1 && (
-                  <div className={`hidden md:block h-1 w-full mt-6 rounded ${
-                    isCompleted ? 'bg-green-500' : 'bg-gray-200'
-                  }`} />
+                  <div className={`hidden md:block h-1 w-full mt-6 rounded ${isCompleted ? 'bg-green-500' : 'bg-gray-200'
+                    }`} />
                 )}
               </div>
             );
@@ -353,9 +350,9 @@ const StoreProfile = () => {
           <ArrowLeft className="h-4 w-4" />
           <span>Previous</span>
         </Button>
-        
+
         {currentStep === totalSteps ? (
-          <Button 
+          <Button
             onClick={handleSubmit}
             className="bg-green-600 text-white hover:bg-green-700 flex items-center justify-center space-x-2 w-full sm:w-auto"
           >

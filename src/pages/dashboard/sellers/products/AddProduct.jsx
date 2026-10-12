@@ -11,24 +11,24 @@ import StatusDropdown from "../../../../components/dashboard/ui/StatusDropdown";
 
 export const AddProduct = () => {
   return (
-    <div className="min-h-screen bg-gray-50 p-3 lg:p-10">
-      <header>
-        <div className="mx-auto flex flex-col lg:flex-row justify-between max-w-7xl py-4 lg:py-6 px-2 sm:px-4 lg:px-8 gap-4">
+    <div className="min-h-screen bg-white pb-12">
+      <header className="border-b border-gray-100 bg-white">
+        <div className="mx-auto flex flex-col lg:flex-row justify-between items-center max-w-7xl py-4 lg:py-6 px-4 lg:px-8 gap-4">
           <h1 className="text-xl lg:text-2xl font-semibold text-gray-900">Add Product</h1>
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
             <Button
               variant="outline"
-              className="border-1 border-violet-600 text-violet-600 text-sm"
+              className="border border-violet-200 text-violet-600 text-sm hover:bg-violet-50 rounded-xl px-5"
             >
               Discard
             </Button>
             <Button
               variant="outline"
-              className="border-1 border-violet-600 text-violet-600 text-sm"
+              className="border border-violet-200 text-violet-600 text-sm hover:bg-violet-50 rounded-xl px-5"
             >
               Save Draft
             </Button>
-            <Button className="bg-violet-600 hover:bg-gray-900 text-white text-sm">
+            <Button className="bg-violet-600 hover:bg-violet-700 text-white text-sm rounded-xl px-6">
               Publish
             </Button>
           </div>
@@ -38,7 +38,7 @@ export const AddProduct = () => {
       <main className="p-3 lg:p-6">
         <div className="grid gap-4 lg:gap-6 grid-cols-1 lg:grid-cols-3 max-w-7xl mx-auto">
           <div className="lg:col-span-2 grid gap-4 lg:gap-6">
-            <Card className="bg-white border-0 shadow-lg">
+            <Card className="bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
               <CardHeader>
                 <CardTitle>Product Details</CardTitle>
               </CardHeader>
@@ -91,7 +91,7 @@ export const AddProduct = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-0 shadow-lg">
+            <Card className="bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
               <CardHeader>
                 <CardTitle>Product Images</CardTitle>
               </CardHeader>
@@ -128,7 +128,7 @@ export const AddProduct = () => {
           </div>
 
           <div className="flex flex-col gap-4 lg:gap-6 lg:order-last">
-            <Card className="bg-white border-0 shadow-lg">
+            <Card className="bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
               <CardHeader>
                 <CardTitle>Pricing</CardTitle>
               </CardHeader>
@@ -162,7 +162,7 @@ export const AddProduct = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-0 shadow-lg">
+            <Card className="bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
               <CardHeader>
                 <CardTitle>Status</CardTitle>
               </CardHeader>
@@ -174,7 +174,7 @@ export const AddProduct = () => {
               </CardContent>
             </Card>
 
-            <Card className="bg-white border-0 shadow-lg">
+            <Card className="bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
               <CardHeader>
                 <CardTitle>Size</CardTitle>
               </CardHeader>

@@ -14,19 +14,19 @@ import ToggleSwitch from "../ui/ToggleSwitch";
 import NumberInput from "../ui/NumberInput";
 
 export const SellerShippingSettings = () => (
-  <Card className="bg-white border-0">
-    <CardHeader>
-      <CardTitle className="flex items-center gap-2">
-        <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center">
-          <Truck className="w-5 h-5 text-slate-700" />
+  <Card className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+    <CardHeader className="border-b border-gray-50 bg-gray-50/50 px-8 py-6">
+      <CardTitle className="flex items-center gap-3 text-lg font-bold text-gray-900">
+        <div className="p-2 rounded-xl bg-blue-50 text-blue-600">
+          <Truck className="w-5 h-5" />
         </div>
         Shipping & Fulfillment
       </CardTitle>
-      <p className="text-sm text-muted-foreground">
-        Configure your shipping methods and policies
+      <p className="text-sm text-gray-500 mt-1">
+        Configure your shipping methods and delivery policies.
       </p>
     </CardHeader>
-    <CardContent className="space-y-0 divide-y">
+    <CardContent className="space-y-0 divide-y divide-gray-50 px-8">
       
       <SettingRow
         label="Local Pickup"
@@ -45,8 +45,6 @@ export const SellerShippingSettings = () => (
           <ToggleSwitch name="seller_courier_enabled" />
         </div>
       </SettingRow>
-
-
 
       <SettingRow
         label="Default Shipping Time"
@@ -72,8 +70,8 @@ export const SellerShippingSettings = () => (
       </SettingRow>
 
     </CardContent>
-    <CardFooter className="bg-slate-50 text-sm text-muted-foreground">
+    <CardFooter className="px-8 py-4 bg-gray-50/30 text-sm text-gray-400 border-t border-gray-50">
       Configure shipping options to improve customer experience and expand your reach.
     </CardFooter>
   </Card>
-);
+);

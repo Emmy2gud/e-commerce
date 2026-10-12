@@ -89,7 +89,7 @@ const OrderConfirmation = () => {
         </div>
 
         {confirmationStatus === 'confirmed' ? (
-          <div className="text-center py-12">
+          <div className="text-center py-12 bg-white shadow-sm rounded-lg">
             <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
               <CheckCircle className="w-12 h-12 text-green-600" />
             </div>
@@ -98,7 +98,7 @@ const OrderConfirmation = () => {
               Your confirmation has been received. Payment will be released to the seller.
             </p>
             <Link to="/">
-              <Button>Back to Home</Button>
+              <Button className='text-white bg-violet-600'>Back to Home</Button>
             </Link>
           </div>
         ) : confirmationStatus === 'disputed' ? (

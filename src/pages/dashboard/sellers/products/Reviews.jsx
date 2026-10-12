@@ -1,4 +1,4 @@
-import { DollarSign, Store, ShoppingCart, Users, CirclePlus, Eye } from "lucide-react"
+import { DollarSign, Store, ShoppingCart, Users, CirclePlus, Eye, Star, Users2, TrendingUp, TrendingDown } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -18,13 +18,13 @@ const reviewActions = [
 
 const reviewColumns = [
   { key: "checkbox", type: "checkbox" },
-  { key: "id", label: "ID",sortable: true, },
+  { key: "id", label: "ID", sortable: true, },
   { key: "product", label: "Product" },
   { key: "reviewer", label: "Reviewer" },
   { key: "rating", label: "Rating" },
-  { key: "comment", label: "Comment",sortable: true, },
-  { key: "date", label: "Date",sortable: true, },
-  { key: "actions", type: "actions",actions:reviewActions},
+  { key: "comment", label: "Comment", sortable: true, },
+  { key: "date", label: "Date", sortable: true, },
+  { key: "actions", type: "actions", actions: reviewActions },
 ];
 
 const reviews = [
@@ -37,7 +37,7 @@ const reviews = [
     rating: 5,
     comment: "Sturdy and well-built. Works perfectly for my laptop!",
     date: "Sep 15, 2023",
- 
+
   },
   {
     id: "RV-102",
@@ -48,7 +48,7 @@ const reviews = [
     rating: 4,
     comment: "Good charger, but a little heavy to carry around.",
     date: "Oct 09, 2023",
-  
+
   },
   {
     id: "RV-103",
@@ -59,7 +59,7 @@ const reviews = [
     rating: 3,
     comment: "Works fine, but one port stopped working after a week.",
     date: "Nov 21, 2023",
-  
+
   },
   {
     id: "RV-104",
@@ -70,7 +70,7 @@ const reviews = [
     rating: 5,
     comment: "Sound quality is excellent for the price.",
     date: "May 05, 2024",
- 
+
   },
   {
     id: "RV-105",
@@ -99,7 +99,7 @@ const reviews = [
 
 export const Reviews = () => {
   return (
-    <div className="min-h-screen bg-gray-50 p-3 lg:p-5">
+    <div className="min-h-screen p-3 lg:p-5">
       <header>
         <div className="mx-auto flex flex-col sm:flex-row justify-between max-w-7xl py-4 lg:py-6 px-2 sm:px-4 lg:px-8 gap-4">
           <h1 className="text-xl lg:text-2xl font-semibold text-gray-900">Products Reviews</h1>
@@ -113,8 +113,15 @@ export const Reviews = () => {
       </header>
 
       <main className="p-3 lg:p-6">
+      {/* stats card */}
+      <div className="grid gap-4 lg:gap-6 grid-cols-4 mt-3 lg:mt-2">
+      <StatCard icon={Users2} title="Total Reviews" value="124" change="+12%" changeType="positive" />
+      <StatCard icon={Star} title="Average Rating" value="4.5" change="+0.2" changeType="positive" />
+      <StatCard icon={TrendingUp} title="Positive Reviews" value="89%" change="+5%" changeType="positive" />
+      <StatCard icon={TrendingDown} title="Negative Reviews" value="11%" change="-5%" changeType="negative" />
+      </div>
         <div className="grid gap-4 lg:gap-6 grid-cols-1 mt-3 lg:mt-5">
-          <ProductTable data={reviews} columns={reviewColumns}/>
+          <ProductTable data={reviews} columns={reviewColumns} />
         </div>
       </main>
     </div>

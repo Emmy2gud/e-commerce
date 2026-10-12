@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 
 const ProductCard = ({ product, className = "" }) => {
   return (
-    <Card className={`group bg-white cursor-pointer hover:shadow-lg transition-all duration-300 border-none shadow-sm shadow-gray-300 hover:shadow-gray-400 min-h-[320px] sm:min-h-[380px] md:min-h-[400px] w-full ${className}`}>
+    <Card className={`group bg-white cursor-pointer hover:shadow-lg transition-all duration-300 border-none shadow-sm shadow-gray-300 hover:shadow-gray-400 min-h-[320px] sm:min-h-[380px] md:min-h-[400px] w-full ${className} shrink-0`}>
       <CardContent className="p-3 sm:p-4 h-full flex flex-col">
         <div className="relative mb-3 sm:mb-4 flex-shrink-0">
           <img
