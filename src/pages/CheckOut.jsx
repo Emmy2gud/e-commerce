@@ -1,18 +1,19 @@
 import React from 'react'
 import { useState } from "react";
-import { CreditCard, User, MapPin } from "lucide-react";
+import { CreditCard, User, MapPin, CheckCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Link } from 'react-router-dom';
 
 
 
 export default function CheckOut() {
     const [checkoutStep, setCheckoutStep] = useState(1);
-
+   const [orderStatus, setOrderStatus] = useState(null);
   // Sample cart data - in a real app, this would come from context/state management
   const cart= [
     {
@@ -31,11 +32,28 @@ export default function CheckOut() {
 
   const cartTotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
+  const handleorderReceipt = () => {
 
+    setOrderStatus('completed');
+  };
 
   return (
     <div> 
         <main className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8 py-8">
+             {orderStatus === 'completed' ? (
+          <div className="text-center py-12 bg-white shadow-sm rounded-lg">
+            <div className="w-20 h-20 rounded-full bg-green-100 flex items-center justify-center mx-auto mb-6">
+              <CheckCircle className="w-12 h-12 text-green-600" />
+            </div>
+            <h2 className="text-2xl font-bold text-slate-900 mb-2">Thank You!</h2>
+            <p className="text-slate-600 mb-6">
+              Your payment for this product has been completed!.
+            </p>
+            <Link to="/">
+              <Button className='text-white bg-violet-600'>Back to Home</Button>
+            </Link>
+          </div>
+        ):(
         <div className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-4 sm:space-y-0">
             <h2 className="text-2xl sm:text-3xl font-bold">Checkout</h2>
@@ -52,6 +70,9 @@ export default function CheckOut() {
               ))}
             </div>
           </div>
+
+
+
 
           <div className="grid lg:grid-cols-3 gap-6 sm:gap-8">
             <div className="lg:col-span-2">
@@ -177,7 +198,7 @@ export default function CheckOut() {
                       Next
                     </Button>
                   ) : (
-                    <Button className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto text-sm">
+                    <Button className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto text-sm" onClick={handleorderReceipt}>
                       Complete Order
                     </Button>
                   )}
@@ -223,6 +244,8 @@ export default function CheckOut() {
             </div>
           </div>
         </div>
+        )}
+
       </main></div>
   )
 }

@@ -84,7 +84,7 @@ const adminNav = [
     url: '#',
     icon: <Settings />,
     items: [{ title: 'Settings', url: 'admin/settings' },
-             {title: 'Notification', url: 'admin/settings/notification' }
+    { title: 'Notification', url: 'admin/settings/notification' }
     ],
   },
   {
@@ -130,11 +130,11 @@ const sellerNav = [
     url: '#',
     icon: <DollarSign />,
     items: [
-      { title: 'Transaction History', url: 'sales/transactions' },
+      { title: 'Transactions', url: 'sales/transactions' },
       { title: 'Payouts', url: 'sales/payouts' },
     ],
   },
-    {
+  {
     title: 'Ads',
     url: '#',
     icon: <Megaphone />,
@@ -157,23 +157,22 @@ const sellerNav = [
 
 class DashBoardLayout extends React.Component {
   render() {
-    const role = 'admin';
-    const currentNav = role === 'admin' ? adminNav : sellerNav;
+
     return (
       <SidebarProvider>
         <AppSidebar adminNav={adminNav} sellerNav={sellerNav} />
-        <SidebarInset className="flex flex-col w-full">
-          <div className="flex flex-col min-h-screen">
+        <SidebarInset className="flex flex-col w-full ">
+          <div className="flex flex-col min-h-screen  ">
             <header className="flex h-14 lg:h-16 items-center gap-2 px-4 lg:px-6 border-b border-gray-200">
-              <SidebarTrigger />
+              <SidebarTrigger className="text-violet-500" />
               <Separator orientation="vertical" className="mr-2 h-4" />
               <div className="flex-1">
                 <Header />
               </div>
             </header>
-            <main className="flex-1 bg-white">
+            <main className=" bg-white ml-2">
               <div className="px-2 sm:px-0">
-                <Breadcrumbs nav={currentNav} />
+                <Breadcrumbs />
               </div>
               <div className="px-2 sm:px-0">
                 <Outlet />

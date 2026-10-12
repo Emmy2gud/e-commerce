@@ -93,7 +93,7 @@ export const Inventory = () => {
             Products Inventory
           </h1>
           <div className="flex items-center gap-3">
-            <Button 
+            <Button
               className="bg-violet-600 hover:bg-gray-900 text-white text-sm"
               onClick={handleAddProduct}
             >

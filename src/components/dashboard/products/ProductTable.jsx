@@ -59,13 +59,13 @@ const handleAction = (actionKey, row) => {
 };
 
 export const ProductTable = ({ columns, data }) => (
-  <div className="w-full max-w-7xl mx-auto p-3 md:p-6 space-y-4 md:space-y-6 border-0 shadow-lg bg-white rounded-lg">
+  <div className="w-full max-w-7xl mx-auto p-3 md:p-6 space-y-4 md:space-y-6 border-0 shadow-lg bg-slate-50 rounded-lg">
     <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2 mb-4">
       <div className="flex-1 min-w-0 sm:max-w-xs">
         <Input
           type="text"
           placeholder="Search orders..."
-          className="border-1 border-gray-300 w-full"
+          className="border-1 border-gray-300 w-full bg-white"
         />
       </div>
       <div className="flex gap-2">

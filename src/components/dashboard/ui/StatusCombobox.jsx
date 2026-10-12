@@ -53,7 +53,7 @@ export function StatusCombobox() {
           variant="outline"
           role="combobox"
           aria-expanded={open}
-           className="w-[120px] font-normal  justify-between border-1 border-gray-300" 
+           className="w-[120px] font-normal  justify-between border-1 border-gray-300 bg-violet-600 text-white" 
         >
           {value
             ? frameworks.find((framework) => framework.value === value)?.label

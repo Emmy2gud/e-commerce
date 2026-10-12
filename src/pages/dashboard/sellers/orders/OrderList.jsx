@@ -1,4 +1,4 @@
-import { Clock, ShoppingCart, Users, CirclePlus,Loader,Truck,CheckCircle } from "lucide-react"
+import { Clock, ShoppingCart, Users, CirclePlus, Loader, Truck, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -22,7 +22,7 @@ export const OrderList = () => {
 
       <main className="p-3 lg:p-6">
         <div className="grid gap-4 lg:gap-6 grid-cols-1">
-          <OrderTable/>
+          <OrderTable />
         </div>
       </main>
     </div>

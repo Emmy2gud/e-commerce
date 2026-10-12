@@ -1,12 +1,12 @@
 import { useNavigate, useParams } from "react-router-dom";
-import { 
-  ArrowLeft, 
-  Edit, 
-  Trash2, 
-  Package, 
-  Tag, 
-  DollarSign, 
-  ShoppingCart, 
+import {
+  ArrowLeft,
+  Edit,
+  Trash2,
+  Package,
+  Tag,
+  DollarSign,
+  ShoppingCart,
   Eye,
   TrendingUp,
   Calendar,
@@ -19,7 +19,7 @@ import { Badge } from "@/components/ui/badge";
 const ProductDetail = () => {
   const navigate = useNavigate();
   const { id } = useParams();
-  
+
   // Mock product data - in a real app, this would come from an API
   const product = {
     id: "PRD-001",
@@ -54,7 +54,7 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-5">
+    <div className="min-h-screen bg-white p-5">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
@@ -66,16 +66,16 @@ const ProductDetail = () => {
             Back to Products
           </button>
           <div className="flex gap-3">
-            <Button 
-              variant="outline" 
+            <Button
+              variant="outline"
               onClick={handleEditProduct}
               className="flex items-center gap-2"
             >
               <Edit size={16} />
               Edit Product
             </Button>
-            <Button 
-              variant="destructive" 
+            <Button
+              variant="destructive"
               onClick={handleDeleteProduct}
               className="flex items-center gap-2"
             >
@@ -86,7 +86,7 @@ const ProductDetail = () => {
         </div>
 
         {/* Product Overview */}
-        <Card className="mb-6 border-0 shadow-sm">
+        <Card className="mb-6 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
           <CardContent className="p-6">
             <div className="grid lg:grid-cols-3 gap-8">
               {/* Product Image */}
@@ -104,14 +104,13 @@ const ProductDetail = () => {
               <div className="lg:col-span-2 space-y-6">
                 <div>
                   <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <Badge 
-                      className={`${
-                        product.status === "Active" 
-                          ? "bg-green-100 text-green-800" 
-                          : product.status === "Low Stock" 
-                          ? "bg-yellow-100 text-yellow-800" 
-                          : "bg-red-100 text-red-800"
-                      }`}
+                    <Badge
+                      className={`${product.status === "Active"
+                          ? "bg-green-100 text-green-800"
+                          : product.status === "Low Stock"
+                            ? "bg-yellow-100 text-yellow-800"
+                            : "bg-red-100 text-red-800"
+                        }`}
                     >
                       {product.status}
                     </Badge>
@@ -174,7 +173,7 @@ const ProductDetail = () => {
 
         {/* Additional Details */}
         <div className="grid lg:grid-cols-3 gap-6 mb-6">
-          <Card className="lg:col-span-2 border-0 shadow-sm">
+          <Card className="lg:col-span-2 bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <TrendingUp className="w-5 h-5" />
@@ -211,7 +210,7 @@ const ProductDetail = () => {
             </CardContent>
           </Card>
 
-          <Card className="border-0 shadow-sm">
+          <Card className="bg-slate-50 rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
                 <Package className="w-5 h-5" />

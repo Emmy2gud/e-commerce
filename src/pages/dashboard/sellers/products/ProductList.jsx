@@ -100,13 +100,13 @@ export const ProductList = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-3 lg:p-5">
-      <header>
+    <div className="min-h-screen bg-white">
+      <header className="border-b border-gray-100 bg-white">
         <div className="mx-auto flex flex-col sm:flex-row justify-between max-w-7xl py-4 lg:py-6 px-2 sm:px-4 lg:px-8 gap-4">
           <h1 className="text-xl lg:text-2xl font-semibold text-gray-900">Products</h1>
           <div className="flex items-center gap-3">
-            <Button 
-              className="bg-violet-600 hover:bg-gray-900 text-white text-sm"
+            <Button
+              className="bg-violet-600 hover:bg-violet-700 text-white text-sm sm:text-base rounded-xl px-5"
               onClick={handleAddProduct}
             >
               <CirclePlus className="h-4 w-4" />
@@ -152,8 +152,10 @@ export const ProductList = () => {
           />
         </div>
 
-        <div className="grid gap-4 lg:gap-6 grid-cols-1 mt-3 lg:mt-5">
-          <ProductTable columns={productColumns} data={products} onAction={handleAction} />
+        <div className="grid gap-4 lg:gap-6 grid-cols-1 mt-4 max-w-7xl mx-auto">
+          <div className="bg-slate-50 rounded-2xl border border-slate-100 overflow-hidden">
+            <ProductTable columns={productColumns} data={products} onAction={handleAction} />
+          </div>
         </div>
       </main>
     </div>

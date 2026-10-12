@@ -79,15 +79,15 @@ const payouts = [
 
 export const Payouts = () => {
   return (
-    <div className="min-h-screen bg-gray-50 p-5">
-      <header className="">
+    <div className="min-h-screen bg-white">
+      <header className="border-b border-gray-100 bg-white">
         <div className="mx-auto flex flex-col sm:flex-row sm:justify-between gap-4 max-w-7xl py-4 sm:py-6 px-4 sm:px-6 lg:px-8">
           <div>
             <h1 className="text-xl sm:text-2xl font-semibold text-gray-900">Payouts</h1>
             <p className="text-sm sm:text-base text-gray-400">Track your payments, refunds, and payouts</p>   
           </div>
           <div className="flex items-center gap-3 self-start sm:self-center">
-            <Button className="bg-violet-600 hover:bg-gray-900 text-white text-sm sm:text-base">
+            <Button className="bg-violet-600 hover:bg-violet-700 text-white text-sm sm:text-base rounded-xl px-5">
               <Download className="w-4 h-4" />
               <span className="hidden sm:inline">Export</span>
             </Button>
@@ -95,7 +95,7 @@ export const Payouts = () => {
         </div>
       </header>
 
-      <main className="p-3 sm:p-6">
+      <main className="p-3 sm:p-6 max-w-7xl mx-auto">
         <div className="grid gap-3 md:gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
 <StatCard
   title="Total Payouts"
@@ -135,8 +135,10 @@ export const Payouts = () => {
 
     </div>
 
-        <div className="grid gap-4 md:gap-6 grid-cols-1 mt-3 sm:mt-5">
-    <ProductTable columns={payoutColumns} data={payouts} />
+        <div className="grid gap-4 md:gap-6 grid-cols-1 mt-4">
+          <div className="bg-slate-50 rounded-2xl border border-slate-100 overflow-hidden">
+            <ProductTable columns={payoutColumns} data={payouts} />
+          </div>
         </div>
       </main>
     </div>

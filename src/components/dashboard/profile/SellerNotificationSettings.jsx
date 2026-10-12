@@ -11,19 +11,19 @@ import { SettingRow } from "../settings/SettingRow";
 import ToggleSwitch from "../ui/ToggleSwitch";
 
 export const SellerNotificationSettings = () => (
-  <Card className="bg-white border-0">
-    <CardHeader>
-      <CardTitle className="flex items-center gap-2">
-        <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center">
-          <Bell className="w-5 h-5 text-slate-700" />
+  <Card className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+    <CardHeader className="border-b border-gray-50 bg-gray-50/50 px-8 py-6">
+      <CardTitle className="flex items-center gap-3 text-lg font-bold text-gray-900">
+        <div className="p-2 rounded-xl bg-amber-50 text-amber-500">
+          <Bell className="w-5 h-5" />
         </div>
         Notification Preferences
       </CardTitle>
-      <p className="text-sm text-muted-foreground">
-        Choose how you want to be notified about important events
+      <p className="text-sm text-gray-500 mt-1">
+        Choose how you want to be notified about important events.
       </p>
     </CardHeader>
-    <CardContent className="space-y-0 divide-y">
+    <CardContent className="space-y-0 divide-y divide-gray-50 px-8">
       
       <SettingRow
         label="New Order Notifications"
@@ -90,7 +90,7 @@ export const SellerNotificationSettings = () => (
       </SettingRow>
 
     </CardContent>
-    <CardFooter className="bg-slate-50 text-sm text-muted-foreground">
+    <CardFooter className="px-8 py-4 bg-gray-50/30 text-sm text-gray-400 border-t border-gray-50">
       Stay informed about your business activities. You can adjust these settings anytime.
     </CardFooter>
   </Card>

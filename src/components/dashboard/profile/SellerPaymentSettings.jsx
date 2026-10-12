@@ -32,19 +32,19 @@ export const SellerPaymentSettings = () => {
   };
 
   return (
-    <Card className="bg-white border-0">
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center">
-            <CreditCard className="w-5 h-5 text-slate-700" />
+    <Card className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
+      <CardHeader className="border-b border-gray-50 bg-gray-50/50 px-8 py-6">
+        <CardTitle className="flex items-center gap-3 text-lg font-bold text-gray-900">
+          <div className="p-2 rounded-xl bg-green-50 text-green-600">
+            <CreditCard className="w-5 h-5" />
           </div>
           Payments & Payouts
         </CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Configure your bank account and payout preferences
+        <p className="text-sm text-gray-500 mt-1">
+          Configure your bank account and payout preferences.
         </p>
       </CardHeader>
-      <CardContent className="space-y-0 divide-y">
+      <CardContent className="space-y-0 divide-y divide-gray-50 px-8">
         
         <SettingRow
           label="Account Holder Name"
@@ -53,7 +53,7 @@ export const SellerPaymentSettings = () => {
           <div className="flex items-center gap-3">
             <Input 
               placeholder="Enter account holder name" 
-              className="flex-1 border-1 border-gray-300"
+              className="flex-1 h-11 rounded-xl border-gray-200 focus:border-violet-500 focus:ring-violet-500/10"
               value={bankAccount.account_name}
               onChange={(e) => setBankAccount(prev => ({ ...prev, account_name: e.target.value }))}
             />
@@ -68,7 +68,7 @@ export const SellerPaymentSettings = () => {
             <Input 
               type={showAccountNumber ? "text" : "password"}
               placeholder="Enter account number" 
-              className="flex-1 border-1 border-gray-300"
+              className="flex-1 h-11 rounded-xl border-gray-200 focus:border-violet-500 focus:ring-violet-500/10"
               value={bankAccount.account_number}
               onChange={(e) => setBankAccount(prev => ({ ...prev, account_number: e.target.value }))}
             />
@@ -76,7 +76,7 @@ export const SellerPaymentSettings = () => {
               variant="outline" 
               size="sm"
               onClick={toggleAccountVisibility}
-              className="border-1 border-gray-300"
+              className="h-11 w-11 rounded-xl border-gray-200 hover:bg-gray-50"
             >
               {showAccountNumber ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </Button>
@@ -90,11 +90,11 @@ export const SellerPaymentSettings = () => {
           <div className="flex items-center gap-3">
             <Input 
               placeholder="Enter bank code" 
-              className="w-40 border-1 border-gray-300"
+              className="w-40 h-11 rounded-xl border-gray-200 focus:border-violet-500 focus:ring-violet-500/10"
               value={bankAccount.bank_code}
               onChange={(e) => setBankAccount(prev => ({ ...prev, bank_code: e.target.value }))}
             />
-            <Button className="bg-violet-600 text-white">
+            <Button className="h-11 px-6 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 text-white font-semibold shadow-lg shadow-violet-100 transition-all">
               Save Bank Details
             </Button>
           </div>
@@ -131,7 +131,7 @@ export const SellerPaymentSettings = () => {
         </SettingRow>
 
       </CardContent>
-      <CardFooter className="bg-slate-50 text-sm text-muted-foreground">
+      <CardFooter className="px-8 py-4 bg-gray-50/30 text-sm text-gray-400 border-t border-gray-50">
         Ensure all bank details are accurate to avoid payout delays. Contact support for bank verification.
       </CardFooter>
     </Card>
